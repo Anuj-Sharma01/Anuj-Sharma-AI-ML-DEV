@@ -1,0 +1,33 @@
+---
+import { ABOUT } from "../data/portfolio";
+---
+
+<section
+  id="about"
+  class="py-12 md:py-16 border-t border-[var(--hairline)] text-[var(--white)] scroll-mt-24"
+>
+  <div class="max-w-5xl mx-auto">
+    <p class="text-sm font-medium text-[var(--sec)] mb-2">Background</p>
+    <h2 class="text-3xl md:text-4xl font-medium mb-6">About</h2>
+
+    <p class="text-base md:text-lg text-[var(--white)] leading-relaxed max-w-3xl mb-8">
+      {ABOUT.summary}
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {
+        ABOUT.points.map((point, index) => (
+          <div class="p-5 rounded-xl bg-[var(--surface)] border border-[var(--hairline)] flex gap-4">
+            <span class="text-xs font-medium text-[var(--sec)] tabular-nums pt-1 shrink-0">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              {point}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+

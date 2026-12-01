@@ -1,0 +1,34 @@
+---
+import { CURRENTLY_LEARNING } from "../data/portfolio";
+---
+
+<section
+  id="learning"
+  class="py-12 md:py-16 border-t border-[var(--hairline)] text-[var(--white)] scroll-mt-24"
+>
+  <div class="max-w-5xl mx-auto">
+    <p class="text-sm font-medium text-[var(--sec)] mb-2">Continuous focus</p>
+    <h2 class="text-3xl md:text-4xl font-medium mb-8">Currently Learning</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {
+        CURRENTLY_LEARNING.map((item, index) => (
+          <div
+            class:list={[
+              "p-5 rounded-xl bg-[var(--surface)] border border-[var(--hairline)] space-y-1.5",
+              index === CURRENTLY_LEARNING.length - 1 ? "md:col-span-2" : "",
+            ]}
+          >
+            <h3 class="text-base font-medium text-[var(--white)]">
+              {item.topic}
+            </h3>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              {item.details}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+

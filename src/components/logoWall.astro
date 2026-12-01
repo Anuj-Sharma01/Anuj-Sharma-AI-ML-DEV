@@ -1,0 +1,115 @@
+---
+interface TechItem {
+  label: string;
+  svg?: string;
+}
+
+const technologies: TechItem[] = [
+  { label: "Python" },
+  { label: "PyTorch" },
+  { label: "React", svg: "/svg/react.svg" },
+  { label: "OpenCV" },
+  { label: "YOLO11s" },
+  { label: "FastAPI" },
+  { label: "Gemini" },
+  { label: "Vertex AI" },
+  { label: "Google Cloud" },
+  { label: "JavaScript", svg: "/svg/javaScript.svg" },
+  { label: "Java" },
+  { label: "C#" },
+  { label: "SQL" },
+  { label: "PostgreSQL" },
+  { label: "MySQL", svg: "/svg/mysql.svg" },
+  { label: "SQLite" },
+  { label: "Docker" },
+  { label: "Unity" },
+  { label: "PySide6" },
+  { label: "Arduino" },
+  { label: "Firebase" },
+  { label: "HTML5", svg: "/svg/HTML5.svg" },
+  { label: "CSS3", svg: "/svg/CSS3.svg" },
+  { label: "Git", svg: "/svg/git.svg" },
+  { label: "GitHub" },
+];
+---
+
+<div class="relative overflow-x-hidden py-8 border-y border-[var(--hairline)]">
+  <div class="tech-fade-left pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[var(--background)] to-transparent z-20"></div>
+  <div class="tech-fade-right pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[var(--background)] to-transparent z-20"></div>
+
+  <div class="tech-track flex animate-scroll w-max will-change-transform">
+    {
+      [...technologies, ...technologies].map((tech, index) => (
+        <div
+          class:list={[
+            "flex items-center gap-2.5 pr-10 md:pr-14",
+            index >= technologies.length ? "tech-duplicate" : "",
+          ]}
+          aria-hidden={index >= technologies.length ? "true" : "false"}
+        >
+          {tech.svg ? (
+            <img
+              src={tech.svg}
+              alt={index >= technologies.length ? "" : tech.label}
+              class="h-6 w-6 object-contain opacity-75"
+              width="24"
+              height="24"
+              loading="eager"
+              decoding="async"
+            />
+          ) : (
+            <span
+              class="w-1.5 h-1.5 rounded-full bg-[var(--sec)] opacity-70"
+              aria-hidden="true"
+            />
+          )}
+          <span class="text-base md:text-lg font-medium text-[var(--text-secondary)] whitespace-nowrap">
+            {tech.label}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style is:global>
+  @keyframes scroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .animate-scroll {
+    animation: scroll 60s linear infinite;
+  }
+
+  @media (min-width: 768px) {
+    .animate-scroll {
+      animation-duration: 50s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-scroll {
+      animation: none !important;
+      transform: none !important;
+      width: 100% !important;
+      flex-wrap: wrap;
+      row-gap: 1rem;
+      column-gap: 1.5rem;
+    }
+
+    .tech-track > div {
+      padding-right: 0 !important;
+    }
+
+    .tech-duplicate,
+    .tech-fade-left,
+    .tech-fade-right {
+      display: none !important;
+    }
+  }
+</style>

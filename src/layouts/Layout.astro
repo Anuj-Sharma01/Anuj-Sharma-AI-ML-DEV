@@ -1,0 +1,157 @@
+---
+import { SITE_URL } from "../site.config.mjs";
+import { IDENTITY, ABOUT } from "../data/portfolio";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const siteUrl = SITE_URL.endsWith("/") ? SITE_URL : `${SITE_URL}/`;
+const ogImageUrl = `${siteUrl}og.image.png`;
+const description = `${IDENTITY.name} — ${IDENTITY.title}. ${ABOUT.summary}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: IDENTITY.name,
+  url: siteUrl,
+  image: ogImageUrl,
+  email: `mailto:${IDENTITY.email}`,
+  sameAs: [IDENTITY.github, IDENTITY.linkedin],
+  jobTitle: IDENTITY.title,
+  description: ABOUT.summary,
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="canonical" href={siteUrl} />
+
+    <link
+      rel="preload"
+      href="/fonts/montserrat-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+
+    <meta property="og:title" content={`${IDENTITY.name} | ${IDENTITY.title}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${IDENTITY.name} Portfolio`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${IDENTITY.name} | ${IDENTITY.title}`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-[var(--background)] text-[var(--white)] px-6 sm:px-12 md:px-16 lg:px-20 antialiased">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: "Montserrat Variable";
+    src: url("/fonts/montserrat-latin-wght-normal.woff2")
+      format("woff2-variations");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --background: #101010;
+    --surface: #161618;
+    --surface-raised: #1e1e22;
+    --hairline: rgba(237, 237, 237, 0.08);
+    --hairline-strong: rgba(237, 237, 237, 0.14);
+    --sec: #a476ff;
+    --sec-tint: rgba(164, 118, 255, 0.12);
+    --white: #ededed;
+    --text-secondary: #b4b4bc;
+    --white-icon: #96969e;
+    --white-icon-tr: rgba(237, 237, 237, 0.08);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    font-family:
+      "Montserrat Variable",
+      -apple-system,
+      system-ui,
+      sans-serif;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  *::selection {
+    background-color: var(--sec);
+    color: var(--background);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--sec);
+    outline-offset: 2px;
+  }
+
+  /* Scrollbar styles */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-raised);
+    border-radius: 6px;
+    border: 2px solid var(--background);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--sec);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-raised) var(--background);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import { EDUCATION } from "../data/portfolio";
+---
+
+<section
+  id="education"
+  class="py-12 md:py-16 border-t border-[var(--hairline)] text-[var(--white)] scroll-mt-24"
+>
+  <div class="max-w-5xl mx-auto">
+    <p class="text-sm font-medium text-[var(--sec)] mb-2">Academic</p>
+    <h2 class="text-3xl md:text-4xl font-medium mb-8">Education</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {
+        EDUCATION.map((edu) => (
+          <article class="p-6 rounded-xl bg-[var(--surface)] border border-[var(--hairline)] flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <h3 class="text-lg font-medium text-[var(--white)] leading-snug">
+                {edu.institution}
+              </h3>
+              <p class="text-sm text-[var(--text-secondary)]">
+                {edu.credential}
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-4 pt-3 border-t border-[var(--hairline)] text-sm">
+              <span class="text-[var(--sec)] font-medium tabular-nums">
+                {edu.score}
+              </span>
+              <span class="text-[var(--white-icon)] tabular-nums">
+                {edu.period}
+              </span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+

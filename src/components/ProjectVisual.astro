@@ -1,0 +1,180 @@
+---
+import type { SchematicKind } from "../data/portfolio";
+
+interface Props {
+  kind: SchematicKind;
+}
+
+const { kind } = Astro.props;
+---
+
+<div
+  class="rounded-xl bg-[#121214] border border-[var(--hairline)] p-4 flex flex-col justify-between min-h-[168px]"
+  aria-hidden="true"
+>
+  {
+    kind === "waypoint" && (
+      <div class="space-y-4">
+        <div class="flex items-center justify-between text-xs text-[var(--white-icon)]">
+          <span>Pipeline architecture</span>
+          <span class="text-[var(--sec)] tabular-nums">DAG · Toposort</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 items-center">
+          <div class="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--hairline)]">
+            <div class="text-[11px] text-[var(--white-icon)]">Stage 1</div>
+            <div class="text-xs font-medium text-[var(--white)] mt-0.5">
+              Llama 3.3 + NER
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--hairline)]">
+            <div class="text-[11px] text-[var(--white-icon)]">Stage 2</div>
+            <div class="text-xs font-medium text-[var(--white)] mt-0.5">
+              NetworkX DAG
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--surface-raised)] border border-[var(--hairline-strong)]">
+            <div class="text-[11px] text-[var(--sec)]">Grounded</div>
+            <div class="text-xs font-medium text-[var(--white)] mt-0.5">
+              3,500+ Courses
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--text-secondary)] pt-1 border-t border-[var(--hairline)]">
+          <span>O*NET skill taxonomy</span>
+          <span>ATS scoring</span>
+          <span>REST APIs</span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    kind === "varuna" && (
+      <div class="space-y-3">
+        <div class="flex items-center justify-between text-xs text-[var(--white-icon)]">
+          <span>Held-out sonar evaluation</span>
+          <span class="text-[var(--sec)]">5 hazard classes</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--hairline)]">
+            <div class="text-[11px] text-[var(--white-icon)]">Precision</div>
+            <div class="text-base font-medium text-[var(--white)] tabular-nums mt-0.5">
+              79.5%
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--hairline)]">
+            <div class="text-[11px] text-[var(--white-icon)]">Recall</div>
+            <div class="text-base font-medium text-[var(--white)] tabular-nums mt-0.5">
+              69.1%
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--surface-raised)] border border-[var(--hairline-strong)]">
+            <div class="text-[11px] text-[var(--sec)]">mAP@50</div>
+            <div class="text-base font-medium text-[var(--white)] tabular-nums mt-0.5">
+              71.3%
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-[var(--text-secondary)] pt-1 border-t border-[var(--hairline)]">
+          <span>Shipwrecks</span>
+          <span>Submarine pipelines</span>
+          <span>Ghost nets</span>
+          <span>Mine cylinders</span>
+          <span>Crab pots</span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    kind === "autotwin" && (
+      <div class="space-y-4">
+        <div class="flex items-center justify-between text-xs text-[var(--white-icon)]">
+          <span>Edge automotive flow</span>
+          <span class="text-[var(--sec)]">OBD-II + CV</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--hairline)]">
+            <div class="text-[11px] text-[var(--white-icon)]">Telemetry</div>
+            <div class="text-xs font-medium text-[var(--white)] mt-0.5">
+              Predictive maintenance
+            </div>
+            <div class="text-[11px] text-[var(--text-secondary)] mt-1">
+              DTCs to plain guidance
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--hairline)]">
+            <div class="text-[11px] text-[var(--white-icon)]">Road hazards</div>
+            <div class="text-xs font-medium text-[var(--white)] mt-0.5">
+              CV hazard alerts
+            </div>
+            <div class="text-[11px] text-[var(--text-secondary)] mt-1">
+              Potholes, waterlogging, debris
+            </div>
+          </div>
+        </div>
+        <div class="text-xs text-[var(--text-secondary)] pt-1 border-t border-[var(--hairline)]">
+          Architecture, technical docs &amp; community hazard reporting
+        </div>
+      </div>
+    )
+  }
+
+  {
+    kind === "coderunner" && (
+      <div class="space-y-3">
+        <div class="flex items-center justify-between text-xs text-[var(--white-icon)]">
+          <span>In-game coding terminal</span>
+          <span class="text-[var(--sec)]">Unity + C#</span>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--surface)] border border-[var(--hairline)] font-mono text-xs space-y-1.5">
+          <div class="flex items-center justify-between text-[var(--white-icon)]">
+            <span>python_validator.cs</span>
+            <span>Real-time feedback</span>
+          </div>
+          <div class="text-[var(--white)]">
+            Puzzle challenge -&gt; C# syntax validation -&gt; Level progression
+          </div>
+        </div>
+        <div class="text-xs text-[var(--text-secondary)] pt-1 border-t border-[var(--hairline)]">
+          Educational RPG mechanics reinforcing Python concepts in-game
+        </div>
+      </div>
+    )
+  }
+
+  {
+    kind === "attendance" && (
+      <div class="space-y-4">
+        <div class="flex items-center justify-between text-xs text-[var(--white-icon)]">
+          <span>Dual-factor verification</span>
+          <span class="text-[var(--sec)]">Hardware + CV</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 items-center">
+          <div class="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--hairline)]">
+            <div class="text-[11px] text-[var(--white-icon)]">Factor 1</div>
+            <div class="text-xs font-medium text-[var(--white)] mt-0.5">
+              OpenCV Face ID
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--surface)] border border-[var(--hairline)]">
+            <div class="text-[11px] text-[var(--white-icon)]">Factor 2</div>
+            <div class="text-xs font-medium text-[var(--white)] mt-0.5">
+              RC522 NFC Card
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--surface-raised)] border border-[var(--hairline-strong)]">
+            <div class="text-[11px] text-[var(--sec)]">Storage</div>
+            <div class="text-xs font-medium text-[var(--white)] mt-0.5">
+              SQLite Logs
+            </div>
+          </div>
+        </div>
+        <div class="text-xs text-[var(--text-secondary)] pt-1 border-t border-[var(--hairline)]">
+          Arduino Uno RFID/NFC verification + timestamped attendance profiles
+        </div>
+      </div>
+    )
+  }
+</div>
+

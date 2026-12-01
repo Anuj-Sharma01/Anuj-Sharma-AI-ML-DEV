@@ -1,0 +1,54 @@
+---
+import { IDENTITY } from "../data/portfolio";
+---
+
+<section
+  id="contact"
+  class="w-full py-12 md:py-16 border-t border-[var(--hairline)] scroll-mt-24"
+>
+  <div class="max-w-5xl mx-auto">
+    <p class="text-sm font-medium text-[var(--sec)] mb-2">Get in touch</p>
+    <h2 class="text-3xl md:text-4xl font-medium text-[var(--white)] mb-4">
+      Contact
+    </h2>
+    <p class="text-sm md:text-base text-[var(--text-secondary)] max-w-xl mb-8 leading-relaxed">
+      Seeking Software Development Engineer and AI/ML internships. Reach out directly by email, LinkedIn, or GitHub.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <a
+        href={`mailto:${IDENTITY.email}`}
+        class="p-5 rounded-xl bg-[var(--surface)] border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:bg-[var(--surface-raised)] transition-colors duration-150 flex flex-col gap-2"
+      >
+        <span class="text-xs font-medium text-[var(--sec)]">Email</span>
+        <span class="text-sm font-medium text-[var(--white)] break-all">
+          {IDENTITY.email}
+        </span>
+      </a>
+
+      <a
+        href={IDENTITY.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="p-5 rounded-xl bg-[var(--surface)] border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:bg-[var(--surface-raised)] transition-colors duration-150 flex flex-col gap-2"
+      >
+        <span class="text-xs font-medium text-[var(--sec)]">LinkedIn</span>
+        <span class="text-sm font-medium text-[var(--white)]">
+          linkedin.com/in/anuj-sharma-spring-dev
+        </span>
+      </a>
+
+      <a
+        href={IDENTITY.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="p-5 rounded-xl bg-[var(--surface)] border border-[var(--hairline)] hover:border-[var(--hairline-strong)] hover:bg-[var(--surface-raised)] transition-colors duration-150 flex flex-col gap-2"
+      >
+        <span class="text-xs font-medium text-[var(--sec)]">GitHub</span>
+        <span class="text-sm font-medium text-[var(--white)]">
+          github.com/Anuj-Sharma01
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
